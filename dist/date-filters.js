@@ -12,7 +12,14 @@ function dateFilterMatches(scope,value){const filter=dateFilterState(scope);if(f
 function dateRecordValue(kind,x){if(kind==='Nasabah')return x.convertedAt||x.created||x.recorded||'';if(kind==='Agenda'||kind==='Persetujuan')return x.scheduled||'';if(kind==='Pengajuan')return x.updated||x.created||'';if(kind==='referral')return x.referredAt||x.recorded||x.created||'';if(kind==='activity')return x.occurred||x.recorded||'';if(kind==='master')return x.updatedAt||x.createdAt||'';return x.created||x.recorded||''}
 function dateRecordMatches(kind,x,scope=kind){return dateFilterMatches(scope,dateRecordValue(kind,x))}
 function dateFilterClear(scope){delete tableDateFilters[dateFilterScopeKey(scope)]}
-function dateFilterResetList(){dateFilterClear(view);resetLists();dateFilterSave()}
+function dateFilterResetList(){
+ dateFilterClear(view);resetLists();
+ if(view==='Leads'){if(typeof leadChip!=='undefined')leadChip='Semua';if(typeof leadPipelineStage!=='undefined')leadPipelineStage='';}
+ if(view==='Nasabah'&&typeof customerStatusChip!=='undefined')customerStatusChip='Semua';
+ if(view==='Peluang'&&typeof listStatus!=='undefined')listStatus='Semua';
+ if(view==='Agenda'&&typeof agendaRange!=='undefined')agendaRange='Semua';
+ dateFilterSave();
+}
 function dateFilterAdoptLegacy(scope,value){if(value&&!tableDateFilters[dateFilterScopeKey(scope)]&&dateFilterMonthBounds(value))tableDateFilters[dateFilterScopeKey(scope)]={preset:'custom',mode:'month',month:value}}
 function dateFilterSave(){listPage=1;if(typeof referralReportPage!=='undefined')referralReportPage=1;if(typeof leadPipelineLimits!=='undefined')leadPipelineLimits={};if(typeof persistWorkspaceLocation==='function')persistWorkspaceLocation();renderContent()}
 function dateFilterSet(scope,preset){if(!['all','week','month'].includes(preset))return;tableDateFilters[dateFilterScopeKey(scope)]={preset};if(['Leads','Peluang'].includes(scope))listPeriod='';if(scope==='Pengajuan')applicationFilters.month='';if(scope.startsWith('Laporan'))month='';dateFilterSave()}

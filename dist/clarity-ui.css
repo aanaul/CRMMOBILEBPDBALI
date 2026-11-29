@@ -159,3 +159,13 @@ body[data-mode] #app.compact-list .compact-toolbar .compact-view-switch{grid-col
 }
 
 @media(max-width:760px){body[data-mode] #app.compact-list .compact-period :is(select,.crm-select-trigger){height:44px!important;min-height:44px!important}body[data-mode] #app.compact-list .compact-advanced>summary{width:auto!important}}
+
+/* A visible label makes clearing every list filter discoverable. */
+body[data-mode] #app.compact-list .compact-toolbar>.compact-reset.clarity-clear-filters{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:none!important;width:auto!important;min-width:112px!important;max-width:none!important;height:44px!important;padding:0 10px!important;font-size:13px!important;white-space:nowrap!important}
+body[data-mode] #app.compact-list .clarity-clear-filters svg{width:18px!important;height:18px!important;flex:0 0 18px!important;margin:0!important}
+@media(max-width:760px){
+body[data-mode] #app.compact-list .compact-toolbar .compact-period{grid-column:1/3!important}
+body[data-mode] #app.compact-list .compact-toolbar .compact-advanced{grid-column:3!important}
+body[data-mode] #app.compact-list .compact-toolbar>.compact-reset.clarity-clear-filters{grid-column:2/4!important;grid-row:3!important;justify-self:end!important}
+body[data-mode] #app.compact-list .compact-toolbar .compact-view-switch{grid-column:1!important}
+}
