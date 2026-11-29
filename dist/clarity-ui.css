@@ -142,3 +142,20 @@ body[data-mode] #app .clarity-page-help .ao-next[hidden]{display:none!important}
 body[data-mode] #app .clarity-two-lines{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;white-space:normal!important;line-height:1.5!important;max-height:3em!important;overflow-wrap:anywhere;word-break:normal;min-width:0;text-overflow:ellipsis}
 body[data-mode] #app .board .record h3 .clarity-two-lines{width:100%;text-align:left}
 body[data-mode] #app .datatable td:first-child>.clarity-two-lines{max-width:360px}
+
+/* Keep compact list controls aligned across mobile layouts. */
+body[data-mode] #app.compact-list .compact-advanced>summary::before,body[data-mode] #app.compact-list .compact-advanced>summary::after{content:none!important;display:none!important}
+body[data-mode] #app.compact-list .compact-view-switch{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;flex:0 0 auto!important;padding:3px!important;gap:2px!important}
+body[data-mode] #app.compact-list .compact-view-switch button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;padding:0!important}
+body[data-mode] #app.compact-list .compact-view-switch button svg,body[data-mode] #app.compact-list .compact-advanced>summary svg{width:18px!important;height:18px!important;flex:0 0 18px!important;margin:0!important}
+@media(max-width:760px){
+body[data-mode] #app.compact-list .compact-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:10px!important;align-items:center!important}
+body[data-mode] #app.compact-list .compact-toolbar .searchbox{grid-column:1/-1!important;grid-row:1!important;width:100%!important;min-width:0!important}
+body[data-mode] #app.compact-list .compact-toolbar .compact-period{grid-column:1!important;grid-row:2!important;width:100%!important;min-width:0!important;margin:0!important}
+body[data-mode] #app.compact-list .compact-toolbar .compact-advanced{grid-column:2!important;grid-row:2!important;margin:0!important}
+body[data-mode] #app.compact-list .compact-advanced>summary{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:44px!important;padding:0 10px!important;font-size:12px!important}
+body[data-mode] #app.compact-list .compact-toolbar>.compact-reset{grid-column:3!important;grid-row:2!important;width:44px!important;height:44px!important;margin:0!important}
+body[data-mode] #app.compact-list .compact-toolbar .compact-view-switch{grid-column:1/-1!important;grid-row:3!important;justify-self:start!important;width:98px!important;max-width:98px!important}
+}
+
+@media(max-width:760px){body[data-mode] #app.compact-list .compact-period :is(select,.crm-select-trigger){height:44px!important;min-height:44px!important}body[data-mode] #app.compact-list .compact-advanced>summary{width:auto!important}}
