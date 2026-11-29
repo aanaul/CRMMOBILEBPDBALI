@@ -61,3 +61,7 @@ body[data-mode] #app .dc-office-table td strong{white-space:nowrap}
 body[data-mode] #app .dc-dashboard .rd-targets strong{white-space:nowrap;font-size:clamp(19px,2vw,25px)}
 body[data-mode] #app .dc-heading small,body[data-mode] #app .dc-toolbar label,body[data-mode] #app .dc-kpi>small,body[data-mode] #app .dc-priority p,body[data-mode] #app .dc-footer{font-size:12px}
 @media(max-width:600px){body[data-mode] #app .dc-dashboard button{min-height:44px}body[data-mode] #app .dc-toolbar input,body[data-mode] #app .dc-toolbar select{height:44px}body[data-mode] #app .dc-kpi>strong{font-size:22px}}
+/* Keep navigation in a fixed document position; tab-specific summaries live below it. */
+body[data-mode] #app .dc-dashboard{overflow-anchor:none}
+body[data-mode] #app .dc-dashboard>.dc-section-tabs{margin:0}
+body[data-mode] #app .dc-dashboard>.dc-tabpanel{min-height:60vh;align-content:start}
