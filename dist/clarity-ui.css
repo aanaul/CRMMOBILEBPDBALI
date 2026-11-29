@@ -137,3 +137,8 @@ body[data-mode] #app.clarity-workspace .c360-hero .actions:empty{display:none}
 @media(max-width:760px){body[data-mode] #app :is(.recordtabs,.c360-tabs).ao-has-picker{display:none!important}body[data-mode] #app .c360-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}body[data-mode] #app .c360-metrics>.c360-metric:nth-child(-n+2){grid-column:1/-1;min-height:94px}body[data-mode] #app .c360-metrics>.c360-metric>strong{white-space:nowrap;font-size:clamp(18px,5.8vw,24px)!important;line-height:1.4;overflow-wrap:normal;word-break:normal}body[data-mode] #app .c360-metrics>.c360-metric{padding:14px;min-height:90px}body[data-mode] #app .ao-section-picker{margin:12px 0 16px}body[data-mode] #app .clarity-record-header .actions:empty{display:none}}
 body[data-mode] #app .clarity-filter-count{display:inline-grid;place-items:center;min-width:18px;height:18px;font-size:12px;font-weight:600;background:#e5f2ff;color:#0874cc;border-radius:4px;padding:0 4px}
 body[data-mode] #app .clarity-page-help .ao-next[hidden]{display:none!important}
+
+/* Long user-entered titles and needs are previews; full text remains in record details. */
+body[data-mode] #app .clarity-two-lines{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2;overflow:hidden!important;white-space:normal!important;line-height:1.5!important;max-height:3em!important;overflow-wrap:anywhere;word-break:normal;min-width:0;text-overflow:ellipsis}
+body[data-mode] #app .board .record h3 .clarity-two-lines{width:100%;text-align:left}
+body[data-mode] #app .datatable td:first-child>.clarity-two-lines{max-width:360px}

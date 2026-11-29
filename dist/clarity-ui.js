@@ -47,8 +47,13 @@ function clarityLists(app,helpBody){
  app.querySelectorAll('.pipeline-scroll-tools p,.listhead>small').forEach(n=>helpBody.append(n));app.querySelectorAll('.compact-scroll-actions button').forEach(b=>clarityIconControl(b,/kiri/i.test(b.textContent)?'back':'next',b.textContent.trim()));
 }
 function helpBodySafe(body,node){if(node?.textContent.trim())body.append(node);}
+function clarityBoundCopy(app){
+ const selectors='.board .record h3 button,.board .record h3:not(:has(button)),.board .record>p,.datatable tbody td:first-child>strong,.lead-card-field>span';
+ app.querySelectorAll(selectors).forEach(node=>{node.classList.add('clarity-two-lines');node.title=node.textContent.trim();});
+ if(view==='Leads')app.querySelectorAll('.datatable tbody td:nth-child(2)').forEach(cell=>{for(const node of [...cell.childNodes])if(node.nodeType===3&&node.textContent.trim()){const span=document.createElement('span');span.className='clarity-two-lines';span.textContent=node.textContent;span.title=node.textContent.trim();node.replaceWith(span);}});
+}
 function clarityDecorate(){
- const app=document.querySelector('#app');if(!app||!authUser)return;app.querySelector(':scope>.modern-breadcrumb')?.remove();if(app.querySelector(':scope>.clarity-marker'))return;app.insertAdjacentHTML('beforeend','<span class="clarity-marker" hidden></span>');app.classList.add('clarity-workspace');
+ const app=document.querySelector('#app');if(!app||!authUser)return;app.querySelector(':scope>.modern-breadcrumb')?.remove();if(app.querySelector(':scope>.clarity-marker')){clarityBoundCopy(app);return;}app.insertAdjacentHTML('beforeend','<span class="clarity-marker" hidden></span>');app.classList.add('clarity-workspace');
  app.querySelector(':scope>.modern-breadcrumb')?.remove();const help=clarityDisclosure('Bantuan halaman','clarity-page-help');clarityIconControl(help.firstElementChild,'help','Bantuan halaman');const body=help.lastElementChild;body.innerHTML='<h2>'+E(({'Nasabah':'Customer 360','Peluang':'Opportunity','Agenda':'Task','Lead detail':'Lead','Nasabah detail':'Customer 360','Opportunity detail':'Opportunity','Aktivitas detail':'Task'})[view]||view)+'</h2>';
  const intro=app.querySelector(':scope>.intro');intro?.querySelectorAll(':scope>div>p,:scope>p,.eyebrow').forEach(n=>body.append(n));
  clarityLists(app,body);clarityDetails(app,body);
@@ -66,6 +71,7 @@ function clarityDecorate(){
  app.querySelectorAll('.c360 .hint').forEach(n=>{if(/^(Core Banking, LOS|Ringkasan hanya|Tabungan, Giro|Pencatatan CRM manual|Status rekening:)/.test(n.textContent.trim()))body.append(n);});
  app.querySelectorAll('.clarity-record-header .actions').forEach(n=>{if(![...n.querySelectorAll('button,a,input')].some(b=>!b.hidden&&b.style.display!=='none'))n.remove();});
  const anchor=app.querySelector('.intro .actions,.clarity-record-actions,.loc-page-head,.rd-heading,.report-heading');if(body.children.length>1){if(anchor)anchor.append(help);else app.prepend(help);}
+ clarityBoundCopy(app);
  const launch=document.querySelector('#journeyLaunch');if(launch)clarityIconControl(launch,'play','Simulasi alur');clarityIconControl(document.querySelector('#tourLaunch'),'help','Panduan aplikasi');
 }
 const clarityContentBefore=renderContent;renderContent=function(){const result=clarityContentBefore.apply(this,arguments);clarityDecorate();return result;};
