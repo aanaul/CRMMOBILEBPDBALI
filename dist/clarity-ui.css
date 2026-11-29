@@ -1,0 +1,139 @@
+/* Quiet surfaces, deliberate focus, compact navigation. */
+body[data-mode] #app.clarity-workspace{--cl-ink:#162b46;--cl-muted:#62738b;--cl-border:#e0e8f2;--cl-blue:#087fdf;position:relative;color:var(--cl-ink)}
+body[data-mode] #app.clarity-workspace [hidden]{display:none!important}
+body[data-mode] #app.clarity-workspace>.intro{margin-bottom:16px;min-height:44px;align-items:center}
+body[data-mode] #app.clarity-workspace .intro h1{font-size:24px;line-height:1.3;letter-spacing:-.5px;margin:0}
+body[data-mode] #app.clarity-workspace>.intro .actions{margin:0;gap:8px;align-items:center}
+body[data-mode] #app.clarity-workspace>.intro .actions>.primary{font-size:14px;min-height:40px;padding:9px 16px}
+body[data-mode] #app.clarity-workspace :is(.eyebrow,.ex-eyebrow){display:none}
+body[data-mode] #app .clarity-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+body[data-mode] :is(#app,.user,main>header) .clarity-icon-button{display:inline-grid!important;place-items:center!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:8px!important;gap:0!important;flex:0 0 38px;line-height:1;white-space:nowrap!important;background:#fff;color:#526880;border:1px solid var(--cl-border,#e0e8f2);border-radius:8px;box-shadow:none;cursor:pointer}
+body[data-mode] .clarity-icon-button svg{width:19px;height:19px;flex-shrink:0;pointer-events:none}
+body[data-mode] :is(#app,main>header) .clarity-icon-button:hover{color:#0079dc;border-color:#abd4f8;background:#f1f8ff}
+body[data-mode] #app .clarity-disclosure{position:relative;min-width:0}
+body[data-mode] #app .clarity-disclosure>summary{cursor:pointer;list-style:none}
+body[data-mode] #app .clarity-disclosure>summary::-webkit-details-marker{display:none}
+body[data-mode] #app .clarity-disclosure-body{font-size:14px;line-height:1.6;color:#526880}
+body[data-mode] #app :is(.clarity-page-help,.clarity-inline-help,.clarity-more)>.clarity-disclosure-body{position:absolute;z-index:45;top:calc(100% + 8px);right:0;width:360px;max-width:min(88vw,420px);max-height:min(65dvh,650px);overflow:auto;padding:20px;background:#fff;border:1px solid #dde6f1;border-radius:12px;box-shadow:0 12px 40px #203b5a24;text-align:left}
+body[data-mode] #app .clarity-page-help .clarity-disclosure-body :is(h2,h3){font-size:16px;line-height:1.4;margin:0 0 10px;color:#213a58}
+body[data-mode] #app .clarity-page-help .clarity-disclosure-body :is(p,small){font-size:14px;line-height:1.6;color:#526880;white-space:normal;margin:0 0 12px}
+body[data-mode] #app .clarity-page-help>.clarity-disclosure-body>.compact-guide-content{position:static!important;display:block!important;max-height:none;box-shadow:none;border:0;padding:0;width:auto;max-width:none}
+body[data-mode] #app>.clarity-page-help{float:right;margin-bottom:10px}
+body[data-mode] #app .clarity-more>.clarity-disclosure-body{width:230px;display:grid;gap:6px;padding:8px}
+body[data-mode] #app .clarity-more>.clarity-disclosure-body>button{width:100%;text-align:left;background:#fff;border:0;padding:10px 12px;white-space:normal;min-height:40px;color:#29425f;box-shadow:none;font-size:14px}
+body[data-mode] #app .clarity-more>.clarity-disclosure-body>button:hover{background:#eef6ff}
+body[data-mode] #app .clarity-more>.clarity-disclosure-body>button:is(.ao-danger-action,[data-modern-tone=danger]){color:#b02b38}
+body[data-mode] #app .clarity-inline-help{display:inline-block;margin-left:8px;vertical-align:middle;flex-shrink:0}
+body[data-mode] #app .clarity-inline-help>.clarity-icon-button{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:5px!important;border:0;background:transparent}
+body[data-mode] #app .clarity-inline-help svg{width:16px;height:16px}
+/* Status is a small navigation layer; detailed stages live with the filters. */
+body[data-mode] #app .clarity-state-tabs{display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--cl-border);margin:0 0 14px;overflow:auto;scrollbar-width:thin;flex-wrap:nowrap}
+body[data-mode] #app .clarity-state-tabs>button{border:0;border-bottom:2px solid transparent;border-radius:0!important;background:transparent!important;color:#62738b;min-height:43px;padding:10px 1px!important;font-size:14px;white-space:nowrap;box-shadow:none;flex-shrink:0;font-weight:500}
+body[data-mode] #app .clarity-state-tabs>button:is(.primary,.active,[aria-pressed=true]){border-bottom-color:#087fdf;color:#0874cc;background:transparent!important;font-weight:600}
+body[data-mode] #app .clarity-state-tabs>button>b{font-size:12px!important;padding:2px 6px!important;background:#edf3fa!important;color:#4e6583!important;border-radius:4px;margin-left:7px}
+body[data-mode] #app.clarity-list .compact-toolbar{display:flex;align-items:center;gap:10px;padding:12px 14px!important;flex-wrap:wrap;background:white}
+body[data-mode] #app.clarity-list .compact-toolbar>.searchbox{flex:1 1 260px;min-width:180px;max-width:none}
+body[data-mode] #app.clarity-list .searchbox input{height:40px;min-height:40px;font-size:14px}
+body[data-mode] #app.clarity-list .compact-view-switch{order:3;margin-left:auto;display:flex;flex-shrink:0;padding:3px}
+body[data-mode] #app.clarity-list .compact-view-switch>.clarity-icon-button{width:34px!important;min-width:34px!important;height:32px!important;min-height:32px!important;border:0;background:transparent}
+body[data-mode] #app.clarity-list .compact-view-switch>.clarity-icon-button:is(.active,.primary,[aria-pressed=true]){background:#e7f3ff!important;color:#0878d7!important}
+body[data-mode] #app.clarity-list .compact-period{flex:0 1 155px;min-width:130px;margin:0}
+body[data-mode] #app.clarity-list .compact-period :is(select,.crm-select-trigger){font-size:14px;min-height:40px;height:40px}
+body[data-mode] #app.clarity-list .compact-advanced>summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 13px!important;background:white;border:1px solid var(--cl-border);font-size:14px;border-radius:8px;white-space:nowrap}
+body[data-mode] #app.clarity-list .compact-advanced>summary::after{display:none}
+body[data-mode] #app.clarity-list .compact-advanced>summary svg{width:17px;height:17px}
+body[data-mode] #app.clarity-list .compact-advanced-body{width:440px;max-width:calc(100vw - 40px);padding:16px;right:0;left:auto;z-index:40;max-height:65dvh;overflow:auto}
+body[data-mode] #app.clarity-list .compact-advanced-body .compact-statusbar{display:grid;gap:12px;margin:0 0 15px}
+body[data-mode] #app.clarity-list .compact-advanced-body .rangechips{display:flex;gap:7px;flex-wrap:wrap;margin:0;overflow:visible;max-height:none}
+body[data-mode] #app.clarity-list .compact-advanced-body .rangechips:empty{display:none}
+body[data-mode] #app.clarity-list .compact-advanced-body .rangechips>button{font-size:13px;min-height:34px;white-space:normal;text-align:left}
+body[data-mode] #app.clarity-list .listhead{margin:12px 0 10px;padding:0;font-size:13px;min-height:28px;color:#61748e}
+body[data-mode] #app.clarity-list :is(.board,.lead-pipeline){margin-top:14px}
+body[data-mode] #app.clarity-workspace table th{font-size:12px;padding:12px 14px;font-weight:600;color:#62738b}
+body[data-mode] #app.clarity-workspace table td{padding:13px 14px;font-size:14px;line-height:1.5}
+body[data-mode] #app.clarity-workspace table td strong{font-size:14px;color:#233c59;font-weight:600}
+body[data-mode] #app.clarity-workspace table td small{font-size:12px;color:#6a7e96;line-height:1.5}
+body[data-mode] #app.clarity-workspace table td:last-child .clarity-icon-button{width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important}
+/* Record header: identity, status, then one next action. */
+body[data-mode] #app .clarity-record-header{padding:18px 0!important;margin:0 0 16px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body[data-mode] #app .clarity-record-title{display:flex;align-items:center;gap:14px;min-width:0}
+body[data-mode] #app .clarity-record-avatar{width:60px;height:60px;border-radius:14px;background:#e5effb;color:#245c95;font-size:20px;font-weight:600;display:grid;place-items:center;flex-shrink:0;border:3px solid white;box-shadow:0 0 0 1px #dde7f3}
+body[data-mode] #app .clarity-record-identity{min-width:0;flex:1;display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
+body[data-mode] #app .clarity-record-identity h1{font-size:24px;line-height:1.35;font-weight:700;letter-spacing:-.4px;margin:0!important;max-width:100%;overflow-wrap:anywhere}
+body[data-mode] #app .clarity-record-status{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+body[data-mode] #app .clarity-record-meta{font-size:13px;line-height:1.5;color:#62738b;flex-basis:100%;overflow-wrap:anywhere}
+body[data-mode] #app .clarity-record-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto;flex-shrink:0}
+body[data-mode] #app .clarity-record-actions>button:not(.clarity-icon-button){min-height:40px;font-size:14px;line-height:1.4;padding:10px 15px;white-space:nowrap}
+body[data-mode] #app .clarity-record-sla{flex-basis:100%;font-size:12px}
+body[data-mode] #app .clarity-record-sla .lead-sla{margin:0;width:fit-content;padding:3px 7px;font-size:12px}
+body[data-mode] #app .clarity-record-context{background:white;border:1px solid #e0e8f2;border-radius:9px;margin-bottom:16px}
+body[data-mode] #app .clarity-record-context>summary{font-size:14px;padding:11px 15px;color:#506681;font-weight:500}
+body[data-mode] #app .clarity-record-context>.clarity-disclosure-body{padding:0 15px 14px}
+body[data-mode] #app .clarity-record-context .lead-workflow-summary{margin:0!important;padding:0!important;border:0!important;background:none}
+body[data-mode] #app :is(.recordtabs,.c360-tabs,.clarity-detail-tabs){display:flex;gap:22px;overflow:auto;flex-wrap:nowrap;border-bottom:1px solid #e0e8f2;margin:0 0 18px;padding:0;scrollbar-width:thin}
+body[data-mode] #app :is(.recordtabs,.c360-tabs,.clarity-detail-tabs)>button{min-height:44px;padding:11px 0!important;font-size:14px;white-space:nowrap;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;box-shadow:none;color:#667991}
+body[data-mode] #app :is(.recordtabs,.c360-tabs,.clarity-detail-tabs)>button:is(.active,.primary,[aria-pressed=true],[aria-selected=true]){color:#0878d7;border-bottom-color:#087fdf;background:transparent;font-weight:600}
+body[data-mode] #app .clarity-opportunity-metrics{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:20px;margin-bottom:20px;padding:16px 20px;border:1px solid #e0e8f2;background:white;border-radius:10px}
+body[data-mode] #app .clarity-opportunity-metrics>div{display:grid;gap:6px;min-width:0}
+body[data-mode] #app .clarity-opportunity-metrics small{font-size:12px;color:#62738b}
+body[data-mode] #app .clarity-opportunity-metrics strong{font-size:16px;line-height:1.5;color:#243e5b}
+body[data-mode] #app .clarity-opportunity-metrics>div:first-child strong{font-size:24px;color:#172f4f}
+body[data-mode] #app.clarity-workspace :is(.facts,.c360-facts){gap:18px 28px;margin:18px 0}
+body[data-mode] #app.clarity-workspace :is(.facts,.c360-facts)>div{font-size:14px;line-height:1.5}
+body[data-mode] #app.clarity-workspace :is(.facts,.c360-facts) small{font-size:12px;line-height:1.5;color:#677991;margin-bottom:5px}
+body[data-mode] #app.clarity-workspace :is(.panel,.c360-section)>h2{font-size:16px;line-height:1.4;margin-bottom:16px}
+body[data-mode] #app .clarity-tab-panel>.split{display:block}
+body[data-mode] #app .lead-pipeline-card .lead-card-name{font-size:15px;line-height:1.45;margin:3px 0 10px}
+body[data-mode] #app .lead-pipeline-card .lead-card-field{margin:0 0 8px;gap:0}
+body[data-mode] #app .lead-pipeline-card .lead-card-field>span{font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-mode] #app .lead-pipeline-card .lead-card-owner{margin:10px 0 0;padding-top:10px;border-top:1px solid #edf1f7;font-size:12px}
+body[data-mode] #app.clarity-workspace .record p{font-size:14px;line-height:1.5}
+body[data-mode] #app.clarity-workspace .rd-metric{min-height:110px}
+body[data-mode] #app.clarity-workspace .rd-metric strong{font-size:28px;margin:8px 0 0}
+body[data-mode] #app.clarity-workspace .rd-panel-head{align-items:center;gap:12px}
+body[data-mode] #app.clarity-workspace .rd-panel-head>div{display:flex;align-items:center;gap:7px;min-width:0}
+body[data-mode] #app.clarity-workspace .rd-panel-head h2{font-size:17px;margin:0}
+@media(max-width:760px){
+ body[data-mode] #app.clarity-workspace .intro h1{font-size:22px}
+ body[data-mode] #app.clarity-workspace .intro{align-items:center!important;gap:10px!important}
+ body[data-mode] #app .clarity-state-tabs{gap:18px;margin-bottom:10px}
+ body[data-mode] #app .clarity-state-tabs>button{min-height:44px;font-size:13px}
+ body[data-mode] #app.clarity-list .compact-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;padding:10px!important}
+ body[data-mode] #app.clarity-list .compact-toolbar>.searchbox{grid-column:1/-1;min-width:0;width:100%}
+ body[data-mode] #app.clarity-list .compact-view-switch{grid-row:2;grid-column:1;justify-self:start;margin-left:0}
+ body[data-mode] #app.clarity-list .compact-period{grid-row:2;grid-column:2;width:150px;min-width:0}
+ body[data-mode] #app.clarity-list .compact-advanced{grid-row:3;grid-column:1;justify-self:start}
+ body[data-mode] #app.clarity-list .compact-reset{grid-row:3;grid-column:2;justify-self:end}
+ body[data-mode] #app.clarity-list .compact-advanced>summary{min-height:44px}
+ body[data-mode] #app.clarity-list .compact-advanced-body{position:fixed!important;top:auto!important;bottom:80px!important;left:12px!important;right:12px!important;max-width:none;width:auto;max-height:65dvh;z-index:80}
+ body[data-mode] #app .clarity-record-title{gap:10px;align-items:flex-start;flex-wrap:wrap}
+ body[data-mode] #app .clarity-record-avatar{width:46px;height:46px;font-size:16px;border-radius:11px}
+ body[data-mode] #app .clarity-record-identity{flex:1 1 calc(100% - 65px);gap:5px 8px}
+ body[data-mode] #app .clarity-record-identity h1{font-size:21px}
+ body[data-mode] #app .clarity-record-actions{width:100%;justify-content:flex-end;margin-top:4px;gap:8px}
+ body[data-mode] #app .clarity-record-actions>button.primary{margin-right:auto;max-width:calc(100% - 150px);white-space:normal}
+ body[data-mode] #app .clarity-icon-button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}
+ body[data-mode] #app .clarity-opportunity-metrics{grid-template-columns:1fr 1fr;gap:16px;padding:14px}
+ body[data-mode] #app .clarity-opportunity-metrics>div:first-child{grid-column:1/-1}
+ body[data-mode] #app :is(.recordtabs,.c360-tabs,.clarity-detail-tabs){gap:20px;margin-bottom:14px}
+ body[data-mode] #app :is(.clarity-page-help,.clarity-inline-help)>.clarity-disclosure-body{position:fixed;left:12px;right:12px;top:120px;max-width:none;width:auto;max-height:65dvh}
+ body[data-mode] #app .clarity-more>.clarity-disclosure-body{right:0;width:230px;max-width:85vw}
+ body[data-mode] #app.clarity-workspace :is(.facts,.c360-facts){grid-template-columns:1fr!important;gap:16px;margin:14px 0}
+ body[data-mode] #app.clarity-workspace .rd-panel-head>div{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){body[data-mode] #app.clarity-workspace *{scroll-behavior:auto!important;transition:none!important}}
+body[data-mode] #app .clarity-lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+body[data-mode] #app .clarity-lead-grid>.panel{margin:0 0 18px;min-width:0}
+body[data-mode] #app .clarity-lead-grid .facts{grid-template-columns:1fr 1fr;gap:18px}
+body[data-mode] #app .clarity-customer-tools{display:flex;gap:12px;align-items:stretch;margin:14px 0 18px}
+body[data-mode] #app .clarity-customer-tools>section{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px!important;margin:0!important;background:white!important;border:1px solid #e0e8f2;border-radius:9px}
+body[data-mode] #app .clarity-customer-tools :is(h2,h3){font-size:14px!important;margin:0!important;font-weight:600}
+body[data-mode] #app .clarity-customer-tools button{font-size:13px;min-height:36px;padding:7px 11px;white-space:nowrap}
+body[data-mode] #app .clarity-customer-tools .c360-crosssell-highlight button{background:white;color:#0878d7;border-color:#bcd9f4;box-shadow:none}
+body[data-mode] #app.clarity-workspace .returnrow{margin:0 0 6px;min-height:32px}
+body[data-mode] #app.clarity-workspace .returnrow button{padding:4px 0;min-height:32px;border:0;background:transparent;box-shadow:none;font-size:13px;color:#637b97}
+body[data-mode] #app.clarity-workspace .c360-hero .actions:empty{display:none}
+@media(max-width:760px){body[data-mode] #app .clarity-lead-grid{grid-template-columns:minmax(0,1fr);gap:0}body[data-mode] #app .clarity-customer-tools{flex-direction:column;gap:8px}body[data-mode] #app .clarity-customer-tools>section{padding:10px 12px!important}body[data-mode] #app .clarity-customer-tools button{min-height:44px;white-space:normal}body[data-mode] #app .clarity-lead-grid .facts{grid-template-columns:1fr!important}}
+@media(max-width:760px){body[data-mode] #app :is(.recordtabs,.c360-tabs).ao-has-picker{display:none!important}body[data-mode] #app .c360-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}body[data-mode] #app .c360-metrics>.c360-metric:nth-child(-n+2){grid-column:1/-1;min-height:94px}body[data-mode] #app .c360-metrics>.c360-metric>strong{white-space:nowrap;font-size:clamp(18px,5.8vw,24px)!important;line-height:1.4;overflow-wrap:normal;word-break:normal}body[data-mode] #app .c360-metrics>.c360-metric{padding:14px;min-height:90px}body[data-mode] #app .ao-section-picker{margin:12px 0 16px}body[data-mode] #app .clarity-record-header .actions:empty{display:none}}
+body[data-mode] #app .clarity-filter-count{display:inline-grid;place-items:center;min-width:18px;height:18px;font-size:12px;font-weight:600;background:#e5f2ff;color:#0874cc;border-radius:4px;padding:0 4px}
+body[data-mode] #app .clarity-page-help .ao-next[hidden]{display:none!important}
