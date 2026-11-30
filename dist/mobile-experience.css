@@ -99,3 +99,13 @@ body[data-mode=mobile] #app .mx-profile-actions{display:grid;gap:0;background:#f
 body[data-mode=mobile] #app .mx-profile-actions>button{display:block;width:100%;min-height:52px;height:auto;padding:14px 0;border:0;border-bottom:1px solid #e4ebf2;border-radius:0;background:#fff;text-align:left;font-size:15px;color:#194f78}
 body[data-mode=mobile] #app .mx-profile-actions>button:last-child{border:0;color:#aa332e}
 @media(min-width:600px){body[data-mode=mobile] #app .mx-profile-row{grid-template-columns:160px minmax(0,1fr);gap:20px}}
+
+/* The Radix portal owns modal positioning. Keep its legacy form in flow. */
+body[data-mode=mobile] .crm-dialog-holder>dialog#modal[open]{
+ position:static;inset:auto;top:auto;bottom:auto;left:auto;right:auto;
+ transform:none;translate:none;display:block;width:100%;max-width:none;
+ height:auto;min-height:0;max-height:none;margin:0;padding:0;border:0;
+ border-radius:0;box-shadow:none;overflow:visible;background:transparent;
+}
+body[data-mode=mobile] .crm-dialog-holder>dialog#modal[open] .modalhead{top:-2px;margin-top:0;padding-top:0}
+body[data-mode=mobile] .crm-dialog-holder>dialog#modal[open] #form>.actions:last-child{bottom:-2px}

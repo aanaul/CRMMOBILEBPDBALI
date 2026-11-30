@@ -112,3 +112,8 @@ body[data-mode=mobile] #loginRoot{background:#F5F7F5;position:fixed;display:flex
 body[data-mode=mobile] #loginRoot .loginhero{display:none}
 body[data-mode=mobile] #loginRoot .loginpanel{padding:28px 24px;border-radius:14px}
 @media(max-width:400px){body[data-mode] #loginRoot{padding:20px 16px}body[data-mode] #loginRoot .loginpanel{padding:26px 22px}body[data-mode] #loginRoot .loginpanel h1{font-size:26px}}
+
+/* Selected map layers and compact view icons share the primary action palette. */
+body[data-mode] #app .crm-live-layers button[aria-pressed=true]{background:#167447!important;border-color:#167447!important;color:#fff!important}
+body[data-mode] #app.clarity-list .compact-view-switch>.clarity-icon-button:is(.active,.primary,[aria-pressed=true]){background:#E3F1E9!important;color:#167447!important;border-color:transparent!important}
+body[data-mode] #app .compact-view-switch button svg{color:inherit!important}
