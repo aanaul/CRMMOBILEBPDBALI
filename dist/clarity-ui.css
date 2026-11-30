@@ -174,3 +174,17 @@ body[data-mode] #app.compact-list .compact-toolbar .compact-view-switch{grid-col
 body[data-mode] #app .clarity-record-header{position:relative;overflow:visible!important;z-index:1}
 body[data-mode] #app .clarity-record-header:has(details[open]){z-index:50}
 body[data-mode] #app .clarity-record-actions{overflow:visible!important}
+
+/* Allocate Lead columns independently of user-entered text length. */
+body[data-mode] #app table.lead-list-table{table-layout:fixed!important;width:100%!important;min-width:1120px!important}
+body[data-mode] #app .lead-list-table :is(th,td){min-width:0!important;max-width:none!important;vertical-align:top!important;padding:14px 12px!important;overflow-wrap:break-word!important;word-break:normal!important}
+body[data-mode] #app .lead-list-table th:nth-child(1){width:22%!important}
+body[data-mode] #app .lead-list-table th:nth-child(2){width:26%!important}
+body[data-mode] #app .lead-list-table th:nth-child(3){width:12%!important}
+body[data-mode] #app .lead-list-table th:nth-child(4){width:20%!important}
+body[data-mode] #app .lead-list-table th:nth-child(5){width:15%!important}
+body[data-mode] #app .lead-list-table th:nth-child(6){width:5%!important}
+body[data-mode] #app .lead-list-table td:nth-child(2)>.clarity-two-lines{width:100%;max-width:100%!important}
+body[data-mode] #app .lead-list-table td>small{display:block;max-width:100%;overflow-wrap:anywhere}
+body[data-mode] #app .lead-list-table td .tag{max-width:100%;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}
+body[data-mode] #app .lead-list-table td:last-child{padding-left:8px!important;padding-right:8px!important}
