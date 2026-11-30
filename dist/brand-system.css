@@ -1,0 +1,83 @@
+/* BPD Bali UI tokens, audit + supplied green sidebar reference, 30 Nov 2026.
+   Product UI proposal: not a claim of official corporate brand hex values. */
+:root,html,body[data-mode]{
+ --ds-primary:#167447;--ds-primary-hover:#105C39;--ds-selected:#E3F1E9;--ds-selected-text:#105C39;
+ --ds-bg:#F5F7F5;--ds-surface:#FFFFFF;--ds-ink:#1B2D44;--ds-muted:#64748B;--ds-border:#DCE4E0;
+ --ds-gold:#D5AD43;--ds-focus:#167447;--ds-focus-soft:#16744724;--ds-hover:#F0F7F2;
+ --ds-success:#137553;--ds-success-bg:#EAF7F0;--ds-warning:#8A5C0C;--ds-warning-bg:#FFF5DF;--ds-danger:#B3343C;--ds-danger-bg:#FFF0F0;
+ --ink:var(--ds-ink);--muted:var(--ds-muted);--line:var(--ds-border);--bg:var(--ds-bg);--surface:var(--ds-surface);--nav:var(--ds-primary);--teal:var(--ds-primary);--gold:var(--ds-gold);
+ --ui-background:var(--ds-surface);--ui-foreground:var(--ds-ink);--ui-primary:var(--ds-primary);--ui-primary-foreground:#fff;
+ --ui-secondary:var(--ds-selected);--ui-secondary-foreground:var(--ds-selected-text);--ui-muted:var(--ds-bg);--ui-muted-foreground:var(--ds-muted);
+ --ui-accent:var(--ds-selected);--ui-accent-foreground:var(--ds-selected-text);--ui-border:var(--ds-border);--ui-input:var(--ds-border);--ui-ring:var(--ds-primary);--ui-destructive:var(--ds-danger);--ui-popover:#fff;--ui-popover-foreground:var(--ds-ink);--ui-card:#fff;
+ --rd-blue:var(--ds-primary);--mx-blue:var(--ds-primary);--cl-blue:var(--ds-primary);
+}
+body[data-mode] #app.clarity-workspace{--cl-ink:var(--ds-ink);--cl-muted:var(--ds-muted);--cl-border:var(--ds-border);--cl-blue:var(--ds-primary)}
+html,body[data-mode],body[data-mode] main{background:var(--ds-bg);color:var(--ds-ink)}
+/* Sidebar keeps its geometry and destinations; the reference supplies the green shell. */
+body[data-mode=cms]>aside{background:var(--ds-primary)!important;border-right-color:var(--ds-primary);color:#fff}
+body[data-mode=cms]>aside .brand{color:#fff!important}
+body[data-mode=cms]>aside .brand small{color:#E3F1E9!important}
+body[data-mode=cms]>aside .brand:after{background:var(--ds-gold)}
+body[data-mode=cms]>aside #nav button{color:#EFF8F2!important;background:transparent!important;border-color:transparent!important}
+body[data-mode=cms]>aside #nav button .ui-icon{color:inherit!important}
+body[data-mode=cms]>aside #nav button:hover{color:#fff!important;background:#105C39!important}
+body[data-mode=cms]>aside #nav button:is(.active,[aria-current=page]){background:var(--ds-selected)!important;color:var(--ds-selected-text)!important;border-color:var(--ds-selected)!important}
+body[data-mode=cms]>aside #nav button:is(.active,[aria-current=page]) .ui-icon{color:var(--ds-selected-text)!important}
+body[data-mode=cms]>aside footer{background:transparent!important;border-top-color:#FFFFFF30;color:#E3F1E9!important}
+body[data-mode=cms]>aside footer :is(strong,small){color:inherit!important}
+body[data-mode=cms]>aside :is(button,a):focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+body[data-mode] main>header{background:#fff;border-bottom-color:var(--ds-border)}
+body[data-mode] :is(#activeBranchBadge,.avatar,.profileinitials,.branch-avatar,.ex-avatar){background:var(--ds-selected);color:var(--ds-selected-text);border-color:var(--ds-border)}
+/* Controls: brand actions, keyboard focus, disabled state and safe semantic exceptions. */
+body[data-mode] :is(button,a.button,label.button){border-color:var(--ds-border)}
+body[data-mode] :is(button,a.button):not(:disabled):hover{background:var(--ds-hover);border-color:#AAC9B7;color:var(--ds-selected-text)}
+body[data-mode] :is(button.primary,a.button.primary,.loginbutton,button[data-variant=default]):not(:disabled){background:var(--ds-primary)!important;color:#fff!important;border-color:var(--ds-primary)!important}
+body[data-mode] :is(button.primary,a.button.primary,.loginbutton,button[data-variant=default]):not(:disabled):hover{background:var(--ds-primary-hover)!important;border-color:var(--ds-primary-hover)!important;color:#fff!important}
+body[data-mode] :is(button[data-variant=outline],button[data-variant=ghost],.crm-menu-trigger){color:var(--ds-selected-text);border-color:var(--ds-border)}
+body[data-mode] :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--ds-focus)!important;outline-offset:3px}
+body[data-mode] :is(input,textarea,select,.crm-select-trigger):focus{border-color:var(--ds-primary)!important;box-shadow:0 0 0 3px var(--ds-focus-soft)!important}
+body[data-mode] :is(input[type=checkbox],input[type=radio]){accent-color:var(--ds-primary)}
+body[data-mode] :is(button,a.button):disabled,body[data-mode] button[aria-disabled=true]{opacity:.48;cursor:not-allowed}
+body[data-mode] a[href]:not(.button):not(.crm-map-credit){color:var(--ds-selected-text)}
+body[data-mode] :is(button,a.button)[data-modern-tone=danger]:not(.clarity-clear-filters){color:var(--ds-danger)!important}
+body[data-mode] button[data-variant=destructive]{background:var(--ds-danger)!important;border-color:var(--ds-danger)!important;color:#fff!important}
+body[data-mode] :is(.clarity-icon-button,.crm-menu-trigger):not(:disabled):hover{background:var(--ds-selected)!important;border-color:#AAC9B7!important;color:var(--ds-selected-text)!important}
+/* Selected tabs and filters remain separate from business status badges. */
+body[data-mode] #app :is(.clarity-state-tabs,.recordtabs,.c360-tabs,.clarity-detail-tabs,.dc-section-tabs)>button:is(.active,.primary,[aria-pressed=true],[aria-selected=true]):not(:disabled){background:transparent!important;color:var(--ds-primary)!important;border-bottom-color:var(--ds-primary)!important}
+body[data-mode] #app :is(.rangechips,.c360-crosssell-filters,.rd-tabs,.ex-queue-tabs,.dash-tabs)>button:is(.primary,.active,[aria-pressed=true],[aria-selected=true]):not(:disabled){background:var(--ds-selected)!important;border-color:#AAC9B7!important;color:var(--ds-selected-text)!important}
+body[data-mode] #app :is(.crm-view-switch,.compact-view-switch,.viewtoggle)>button:is(.active,.primary,[aria-pressed=true]):not(:disabled){background:var(--ds-selected)!important;color:var(--ds-primary)!important;border-color:transparent!important}
+body[data-mode] #app .clarity-filter-count,body[data-mode] #app .lead-card-owner-icon{background:var(--ds-selected);color:var(--ds-selected-text)}
+body[data-mode] #app .clarity-customer-tools .c360-crosssell-highlight button{background:#fff;color:var(--ds-selected-text);border-color:#AAC9B7}
+body[data-mode] #app .compact-reset.clarity-clear-filters{background:#fff!important;color:var(--ds-selected-text)!important;border-color:var(--ds-border)!important}
+body[data-mode] #app :is(.calendargrid,.pagination)>button.selected{background:var(--ds-primary)!important;border-color:var(--ds-primary)!important;color:#fff!important}
+body[data-mode] #app .dc-office-table td button{color:var(--ds-primary)!important}
+body[data-mode] #app .dc-kpi:hover{border-color:var(--ds-primary)!important;box-shadow:none}
+/* Quiet white surfaces keep warnings and data series independent of the brand. */
+body[data-mode] #app :is(.datatable,.scrolltable,.panel,.record,.c360-card,.c360-section,.rd-panel,.dc-kpi,.crm-live-sidebar){border-color:var(--ds-border)}
+body[data-mode] #app .datatable{background:#fff}
+body[data-mode] #app .datatable th{background:#F2F6F3;color:#40594B;border-color:var(--ds-border);font-weight:600}
+body[data-mode] #app .datatable td{border-color:var(--ds-border)}
+body[data-mode] #app .datatable tbody tr:hover{background:#F4F9F5}
+body[data-mode] #app .crm-live-stats>div{background:#fff;border-color:var(--ds-border)}
+body[data-mode] #app .crm-live-stats>div:first-child{background:var(--ds-primary);color:#fff}
+body[data-mode] #app .crm-live-stats>div:first-child :is(strong,span){color:#fff}
+body[data-mode] #app .crm-live-sidebar{background:var(--ds-selected)}
+body[data-mode] #app .crm-live-sidebar input{background:#fff}
+body[data-mode] .crm-address-result:is(:hover,:focus-visible){background:var(--ds-selected)!important;outline-color:var(--ds-primary)}
+body[data-mode] .crm-saved-location>summary{color:var(--ds-selected-text)}
+body[data-mode] .crm-picker-pin path{fill:var(--ds-primary)}
+/* Mobile uses the same states while retaining its bottom navigation and hit targets. */
+body[data-mode=mobile] #nav.mobileBottomTabs button.active{background:var(--ds-selected)!important;color:var(--ds-primary)!important}
+body[data-mode=mobile] .mobile-header-options>summary{background:#fff;color:var(--ds-ink);border-color:var(--ds-border)}
+body[data-mode] .loginaccent{background:var(--ds-gold)}
+body[data-mode] .loginhero{background:var(--ds-primary);background-image:none;color:#fff}
+body[data-mode] .loginhero :is(h2,p,small){color:#fff}
+body[data-mode] .loginbrand{color:#fff}
+@media(prefers-reduced-motion:reduce){body[data-mode] :is(button,a,input,select,textarea){transition:none!important}}
+body[data-mode] #app.clarity-list .compact-view-switch>.clarity-icon-button:is(.active,.primary,[aria-pressed=true]):not(:disabled){background:var(--ds-selected)!important;color:var(--ds-primary)!important}
+body[data-mode] #app .lead-card-field.lead-card-product{background:#F2F7F3;border-color:var(--ds-border)}
+body[data-mode] #app .lead-card-product .lead-pipeline-product{color:var(--ds-selected-text)}
+body[data-mode] #app .clarity-state-tabs>button b{background:var(--ds-selected);color:var(--ds-selected-text)}
+body[data-mode] #app .crm-live-layers button[aria-pressed=true]{background:var(--ds-primary)!important;border-color:var(--ds-primary)!important;color:#fff!important}
+body[data-mode] #app .crm-live-head>div:last-child>button{background:var(--ds-primary)!important;border-color:var(--ds-primary)!important;color:#fff!important}
+body[data-mode] #app .crm-live-head>div:last-child>button:hover{background:var(--ds-primary-hover)!important}
