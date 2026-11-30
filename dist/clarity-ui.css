@@ -169,3 +169,8 @@ body[data-mode] #app.compact-list .compact-toolbar .compact-advanced{grid-column
 body[data-mode] #app.compact-list .compact-toolbar>.compact-reset.clarity-clear-filters{grid-column:2/4!important;grid-row:3!important;justify-self:end!important}
 body[data-mode] #app.compact-list .compact-toolbar .compact-view-switch{grid-column:1!important}
 }
+
+/* Record action menus must escape the hero and overlay the following tabs. */
+body[data-mode] #app .clarity-record-header{position:relative;overflow:visible!important;z-index:1}
+body[data-mode] #app .clarity-record-header:has(details[open]){z-index:50}
+body[data-mode] #app .clarity-record-actions{overflow:visible!important}
